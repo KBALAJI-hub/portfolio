@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K Balaji | Full-Stack Developer</title>
+<meta name="description" content="K Balaji, CS engineering student at DSCE. Full-stack developer working with React, Node.js, MySQL and Docker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f8;--surface:#fff;--ink:#14213d;--mute:#56627a;--line:#d5dcea;--blue:#2f5bff;--hl:rgba(47,91,255,.16);--hlink:#14213d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1526;--surface:#162038;--ink:#eef2fb;--mute:#9aa7c4;--line:#27345a;--blue:#7d9bff;--hl:rgba(125,155,255,.28);--hlink:#0e1526}}
+:root[data-theme="dark"]{--bg:#0e1526;--surface:#162038;--ink:#eef2fb;--mute:#9aa7c4;--line:#27345a;--blue:#7d9bff;--hl:rgba(125,155,255,.28);--hlink:#0e1526}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+nav b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);font-weight:500}
+nav a:hover{color:var(--ink)}
+@media(max-width:640px){nav a.h{display:none}}
+button{font:inherit;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}
+.ghost[aria-pressed="true"]{background:var(--hl);border-color:var(--blue)}
+/* keyword highlighter */
+mark.k{background:none;color:inherit;font-weight:600}
+
+
+.hero{padding:72px 0 40px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.badge i{width:9px;height:9px;border-radius:50%;background:#1fbf75;box-shadow:0 0 0 4px #1fbf7533}
+h1{font-size:clamp(40px,7vw,72px);font-weight:700;letter-spacing:-.02em;margin:22px 0 10px}
+.role{font:500 clamp(18px,2.4vw,24px)/1.3 Inter,sans-serif;color:var(--mute)}
+.role span{border:0}
+.lead{max-width:60ch;color:var(--mute);margin:20px 0 28px;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:48px 0 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat b{display:block;font:800 40px/1 'Bricolage Grotesque',sans-serif}
+.stat small{color:var(--mute);font-size:14px}
+section{padding:64px 0 8px}
+h2{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 15px;font-size:15px;font-weight:500}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:26px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tags span.m{background:var(--hl);color:var(--ink);border-color:transparent}
+.card ul{margin:0;padding-left:20px;color:var(--mute);font-size:16px}
+.card ul li{margin:4px 0}
+.card .more{display:none}
+.card.open .more{display:block}
+.row{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+.row a,.row button{font-size:14px;font-weight:600;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:7px 14px;text-decoration:none}
+.row a:hover,.row button:hover{border-color:var(--blue)}
+.empty{color:var(--mute);padding:18px 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.sk h3{font-size:19px;margin-bottom:10px}
+.sk .chips{margin:0}
+.tl{border-left:2px solid var(--line);margin:0 0 0 8px;padding-left:26px}
+.tl article{position:relative;padding-bottom:30px}
+.tl article::before{content:"";position:absolute;left:-35px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--blue);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--blue)}
+.tl h3{font-size:22px}
+.tl time{color:var(--mute);font-size:14px;font-weight:500}
+.tl p{margin:8px 0 0;color:var(--mute);max-width:68ch}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.contact{margin:56px 0 0;background:var(--ink);color:var(--bg);border-radius:26px;padding:clamp(28px,6vw,60px)}
+.contact h2{font-size:clamp(32px,6vw,58px)}
+.contact p{max-width:52ch;opacity:.85}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn.p{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+footer{padding:36px 0 50px;color:var(--mute);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.role span{border-right-color:transparent}}
+h1,h2,h3,nav b,.stat b{font-family:'Source Serif 4',Georgia,serif;font-weight:700}
+.badge,.btn,.chip,.ghost,.tags span,.row a,.row button{border-radius:6px}
+.card,.stat,.sk{border-radius:8px}.contact{border-radius:12px}.btn:hover{transform:none}
+</style>
+</head>
+<body class="hl">
+<nav><div class="wrap">
+<b>K Balaji</b>
+<a class="h" href="#work">Projects</a><a class="h" href="#skills">Skills</a><a class="h" href="#path">Experience</a><a href="#contact">Contact</a>
+
+<button class="ghost" id="themeBtn" aria-label="Toggle light or dark theme">Theme</button>
+</div></nav>
+
+<main class="wrap">
+<header class="hero">
+<span class="badge">Open to internships and entry-level roles</span>
+<h1>K Balaji</h1>
+<div class="role" aria-live="off"><span id="role">Full-Stack Developer</span></div>
+<p class="lead">Computer Science student at Dayananda Sagar College of Engineering. I build full-stack web applications with <mark class="k">React.js</mark>, <mark class="k">Node.js</mark>, <mark class="k">REST APIs</mark> and <mark class="k">MySQL</mark>, deploy them with <mark class="k">Docker</mark>, and lead teams that run campus events.</p>
+<div class="cta">
+<a class="btn p" href="#work">See my projects</a>
+<a class="btn" href="https://github.com/KBALAJI-hub" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/k-balaji-089301343" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+<div class="stats">
+<div class="stat"><b data-n="9.875" data-d="3">0</b><small>CGPA at DSCE (B.E. Computer Science)</small></div>
+<div class="stat"><b data-n="170" data-s="+">0</b><small>LeetCode problems solved</small></div>
+<div class="stat"><b data-n="3">0</b><small>Full-stack and front-end projects shipped</small></div>
+<div class="stat"><b data-n="2">0</b><small>Leadership roles in student clubs</small></div>
+</div>
+</header>
+
+<section id="work">
+<h2>Projects</h2>
+<p class="sub">Select a technology to filter projects. Select a card for details.</p>
+<div class="chips" id="filters" role="group" aria-label="Filter projects by technology"></div>
+<div class="grid" id="projects"></div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<p class="sub">Select any skill to see the projects that use it.</p>
+<div class="skills" id="skillGrid"></div>
+</section>
+
+<section id="path">
+<h2>Experience and achievements</h2>
+<p class="sub">Leadership and problem-solving achievements.</p>
+<div class="tl">
+<article><h3>Organizing Team Lead, Numerano</h3><time>Dec 2024 – Present</time>
+<p>Organized Matrix 2024, the club’s annual fest that gets students involved in many activities. Brought in <mark class="k">tech talks</mark> from experts at IITs and IISc.</p></article>
+<article><h3>Cultural Coordinator, Akira</h3><time>Nov 2025 – Present</time>
+<p>Ran event logistics, delegated tasks and coordinated teams to deliver events on deadline.</p></article>
+<article><h3>Problem solving</h3><time>LeetCode and CodeChef</time>
+<p>Solved <mark class="k">170+ problems</mark> across Arrays, Two Pointers, Sliding Window, Binary Search, Sorting, Linked Lists and Strings. CodeChef max rating: 952.</p></article>
+</div>
+</section>
+
+<section id="edu">
+<h2>Education</h2>
+<p class="sub"></p>
+<div class="edu">
+<div class="sk"><h3>B.E. Computer Science</h3><div>Dayananda Sagar College of Engineering</div><small>Sept 2024 – Present · CGPA 9.875</small></div>
+<div class="sk"><h3>PUC (PCMC)</h3><div>Oceanik PU College</div><small>Jun 2022 – Apr 2024 · 96.5%</small></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact">
+<h2>Contact</h2>
+<p>I am seeking internship and entry-level software development opportunities. Please feel free to get in touch.</p>
+<div class="cta">
+<a class="btn p" href="mailto:kbalaji7701@gmail.com">Email me</a>
+<button class="btn" id="copy" type="button" style="background:none;cursor:pointer;font:inherit;font-weight:600">Copy email</button>
+<a class="btn" href="tel:+916281748574">+91 62817 48574</a>
+</div>
+</div>
+</section>
+</main>
+<footer>© K Balaji · Built with HTML, CSS and JavaScript</footer>
+
+<script>
+const GH="https://github.com/KBALAJI-hub";
+const P=[
+{n:"FinanceTracker",t:["React.js","Node.js","Express.js","MySQL","Prisma ORM","Docker"],m:["Full-stack"],s:"Personal finance app for budgets, transactions and goals.",
+ b:["Built a full-stack app with React.js, Node.js and Express.js.","Designed RESTful APIs for budgets, transactions and financial goals.","Used MySQL with Prisma ORM for database operations.","Containerized the backend with Docker for consistent deployment."],gh:"https://github.com/KBALAJI-hub/Budgetwise_Java",live:"https://aibudgetwiseexpensetracker.vercel.app/login"},
+{n:"Assembly EndGame",t:["React.js","JavaScript","CSS"],m:["Interactive"],s:"A word-guessing game driven by live game state.",
+ b:["Implemented letter selection, word matching, win and loss conditions, and reset.","Used React state and conditional rendering to update the UI as the player progresses."],gh:"https://github.com/KBALAJI-hub/assembly",live:"https://assemblyendgame-blush.vercel.app/"},
+{n:"Balaji Silks",t:["HTML","CSS","JavaScript"],m:["E-commerce"],s:"Responsive saree e-commerce site with a working cart.",
+ b:["Designed product listings with images, prices and details.","Built cart logic with add, increase and decrease quantity."],gh:"https://github.com/KBALAJI-hub/balaji_silks",live:"https://balaji-silks-alpha.vercel.app/"}];
+const S={"Languages":["Java","Python","C/C++","SQL","JavaScript"],"Frontend":["HTML","CSS","React.js","Tailwind CSS"],"Backend and databases":["Node.js","Express.js","REST APIs","MongoDB","MySQL"],"Tools":["Git","GitHub","Postman","Docker","Vercel","Render"],"Libraries":["Pandas","NumPy"]};
+let sel=null;
+const $=s=>document.querySelector(s);
+const alias={HTML:"HTML",CSS:"CSS"};
+function matches(p,k){return !k||p.t.some(x=>x===k||(k==="HTML"&&x==="HTML")||(k==="CSS"&&x==="CSS"))}
+function render(){
+ const all=[...new Set(P.flatMap(p=>p.t))];
+ $("#filters").innerHTML=['All',...all].map(k=>`<button class="chip" aria-pressed="${(k==='All'&&!sel)||k===sel}" data-k="${k}">${k}</button>`).join("");
+ const list=P.filter(p=>matches(p,sel));
+ $("#projects").innerHTML=list.length?list.map((p,i)=>`<div class="card" data-i="${i}">
+ <h3>${p.n}</h3><div class="tags">${p.m.map(x=>`<span class="m">${x}</span>`).join("")}${p.t.map(x=>`<span>${x}</span>`).join("")}</div>
+ <p style="margin:0;color:var(--mute)">${p.s}</p>
+ <ul class="more">${p.b.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <div class="row"><button type="button" class="tg" aria-expanded="false">Details</button>${p.live?`<a href="${p.live}" target="_blank" rel="noopener">Live demo</a>`:""}<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a></div></div>`).join(""):`<p class="empty">No project uses ${sel} yet. It’s on my learning list.</p>`;
+ document.querySelectorAll("#skillGrid .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===sel));
+}
+$("#skillGrid").innerHTML=Object.entries(S).map(([g,a])=>`<div class="sk"><h3>${g}</h3><div class="chips">${a.map(k=>`<button class="chip" aria-pressed="false" data-k="${k}">${k}</button>`).join("")}</div></div>`).join("");
+function pick(e){const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;sel=(k==="All"||k===sel)?null:k;render();if(b.closest("#skillGrid"))$("#work").scrollIntoView()}
+$("#filters").addEventListener("click",pick);$("#skillGrid").addEventListener("click",pick);
+$("#projects").addEventListener("click",e=>{const t=e.target.closest(".tg");if(!t)return;const c=t.closest(".card");const o=c.classList.toggle("open");t.setAttribute("aria-expanded",o);t.textContent=o?"Hide":"Details"});
+render();
+// rotating role
+const roles=["Full-stack developer","React.js and Node.js engineer","Problem solver, 170+ LeetCode problems"];
+let ri=0,ci=0,del=false;const re=$("#role");
+const still=true;
+function type(){const w=roles[ri];if(still){re.textContent=w;ri=(ri+1)%roles.length;return setTimeout(type,2600)}
+ ci+=del?-1:1;re.textContent=w.slice(0,ci);let d=del?25:55;
+ if(!del&&ci===w.length){del=true;d=1600}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=350}
+ setTimeout(type,d)}
+// counters on scroll
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const el=x.target;if(el.matches("mark.k"))setTimeout(()=>el.classList.add("on"),Math.random()*350);else count(el);io.unobserve(el)}}),{threshold:.6});
+document.querySelectorAll("mark.k,.stat b").forEach(e=>io.observe(e));
+function count(el){const n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||"";if(still){el.textContent=n.toFixed(d)+s;return}
+ const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1200,1);el.textContent=(n*(1-Math.pow(1-p,3))).toFixed(d)+(p===1?s:"");if(p<1)requestAnimationFrame(f)})(t0)}
+// toggles
+
+$("#themeBtn").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+$("#copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("kbalaji7701@gmail.com");b.textContent="Copied"}catch(_){b.textContent="kbalaji7701@gmail.com"}setTimeout(()=>b.textContent="Copy email",2200)};
+</script>
+</body>
+</html>
